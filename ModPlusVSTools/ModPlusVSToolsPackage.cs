@@ -37,6 +37,8 @@ namespace ModPlusVSTools
         public ModPlusVSToolsOptionsPage OptionsPage =>
             (ModPlusVSToolsOptionsPage)GetDialogPage(typeof(ModPlusVSToolsOptionsPage));
 
+        private BuildOutputClipboardService? _buildOutputClipboardService;
+
         /// <inheritdoc/>
         protected override async Task InitializeAsync(
             CancellationToken cancellationToken,
@@ -50,6 +52,9 @@ namespace ModPlusVSTools
             await BuildCommand.InitializeAsync(this);
             await BuildAndArchiveCommand.InitializeAsync(this);
             await LocalizationCommands.InitializeAsync(this);
+            await CopyDebugOutputPathCommand.InitializeAsync(this);
+
+            _buildOutputClipboardService = BuildOutputClipboardService.Create(this);
 
             var updateNotifier = new UpdateNotifier(this);
             await CheckForUpdatesCommand.InitializeAsync(this, updateNotifier);
@@ -65,6 +70,19 @@ namespace ModPlusVSTools
                     if (OptionsPage.CheckForUpdatesOnStartup)
                         await updateNotifier.CheckOnStartupAsync();
                 }));
+        }
+
+        /// <inheritdoc/>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && _buildOutputClipboardService != null)
+            {
+                ThreadHelper.ThrowIfNotOnUIThread();
+                _buildOutputClipboardService.Dispose();
+                _buildOutputClipboardService = null;
+            }
+
+            base.Dispose(disposing);
         }
 
         /// <summary>

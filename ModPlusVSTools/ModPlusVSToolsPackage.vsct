@@ -69,6 +69,15 @@
         </Strings>
       </Button>
 
+      <!-- Переключаемая опция: отображается с галочкой, когда включена -->
+      <Button guid="guidModPlusVSToolsCmdSet" id="CopyDebugOutputPathCommandId" priority="0x0102" type="Button">
+        <Parent guid="guidModPlusVSToolsCmdSet" id="ModPlusMenuGroup" />
+        <Strings>
+          <ButtonText>Копировать путь к dll после сборки Debug</ButtonText>
+          <ToolTipText>После сборки проекта в конфигурации Debug средствами Visual Studio копировать путь к собранной dll в буфер обмена</ToolTipText>
+        </Strings>
+      </Button>
+
       <Button guid="guidModPlusVSToolsCmdSet" id="LocalizationEditorCommandId" priority="0x0100" type="Button">
         <Parent guid="guidModPlusVSToolsCmdSet" id="LocalizationMenuGroup" />
         <Strings>
@@ -131,6 +140,7 @@
       <IDSymbol name="OpenSettingsCommandId" value="0x0103" />
       <IDSymbol name="LocalizationEditorCommandId" value="0x0104" />
       <IDSymbol name="LocalizationBuildCommandId" value="0x0105" />
+      <IDSymbol name="CopyDebugOutputPathCommandId" value="0x0106" />
     </GuidSymbol>
   </Symbols>
 

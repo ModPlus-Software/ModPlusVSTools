@@ -39,6 +39,18 @@ namespace ModPlusVSTools
                      "Расширения → ModPlus → Проверить обновления.")]
         [DefaultValue(true)]
         public bool CheckForUpdatesOnStartup { get; set; } = true;
+
+        /// <summary>
+        /// После сборки конфигурации Debug средствами Visual Studio копировать путь к собранной dll в буфер обмена.
+        /// </summary>
+        [Category("Сборка")]
+        [DisplayName("Копировать путь к dll после сборки Debug")]
+        [Description("После успешной сборки проекта в конфигурации Debug (Сборка → Собрать/Перестроить в Visual Studio) " +
+                     "полный путь к собранной dll помещается в буфер обмена. Если собиралось несколько проектов, " +
+                     "копируется путь проекта, собранного последним. Переключается также командой " +
+                     "Расширения → ModPlus → Копировать путь к dll после сборки Debug.")]
+        [DefaultValue(false)]
+        public bool CopyDebugOutputPathToClipboard { get; set; }
     }
 
     /// <summary>
